@@ -9,7 +9,8 @@ export default function LoginPage() {
   const [username, setUsername] = useState("harsh");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(
-    process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    process.env.NEXT_PUBLIC_SUPABASE_URL
+      && (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)
       ? ""
       : "Add your Supabase URL and anon key to .env.local before signing in.",
   );

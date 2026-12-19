@@ -23,8 +23,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Choose a valid username and enter your password." }, { status: 400 });
   }
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? process.env.SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+    ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    ?? process.env.SUPABASE_PUBLISHABLE_KEY;
   if (!url || !anonKey) return NextResponse.json({ error: "Supabase is not configured on this server." }, { status: 503 });
 
   const response = NextResponse.json({ success: true });

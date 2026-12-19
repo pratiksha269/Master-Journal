@@ -16,8 +16,11 @@ Set these values in `.env.local`:
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase publishable/anon key |
-| `SUPABASE_SERVICE_ROLE_KEY` | Trusted local provisioning script only; never use in client code or expose publicly |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key used by the app |
+| `SUPABASE_URL` | Same project URL, read by the trusted provisioning script |
+| `SUPABASE_PUBLISHABLE_KEY` | Same publishable key, server-side alias |
+| `SUPABASE_SECRET_KEY` | Trusted local provisioning script only; never use in client code or expose publicly |
+| `SUPABASE_JWKS_URL` | Optional; not used by this app |
 | `HARSH_PASSWORD` | Strong password for the `harsh` account, at least 12 characters |
 | `PRATIKSHA_PASSWORD` | Strong password for the `pratiksha` account, at least 12 characters |
 
@@ -25,8 +28,8 @@ Run the app with `npm run dev`, then open [http://localhost:3000](http://localho
 
 ## Migrations, Auth users, and seed data
 
-1. Apply `supabase/migrations/202612190001_initial_schema.sql` in the Supabase SQL Editor, or link the Supabase CLI to your project and run `supabase db push`.
-2. In `.env.local`, set the service-role key and two different strong passwords. Provision exactly the two application accounts and matching `profiles` rows:
+1. Apply all SQL files in `supabase/migrations/` in filename order in the Supabase SQL Editor, or link the Supabase CLI to your project and run `supabase db push`.
+2. In `.env.local`, set the secret key and two different strong passwords. Provision exactly the two application accounts and matching `profiles` rows:
 
    ```bash
    npm run seed:users
@@ -40,8 +43,8 @@ The seed's listed starter items are: Health (Badminton; Workout / Mobility with 
 ## Deploy to Vercel
 
 1. Push the repository to GitHub and import it into Vercel.
-2. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to the Vercel project's Production, Preview, and Development environments as needed.
-3. Apply the migration and seed the production Supabase project using the steps above. Provision account passwords in a trusted local/admin environment; do **not** set the service-role key or account-password variables in Vercel.
+2. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to the Vercel project's Production, Preview, and Development environments as needed.
+3. Apply the migration and seed the production Supabase project using the steps above. Provision account passwords in a trusted local/admin environment; do **not** set the secret key or account-password variables in Vercel.
 4. Deploy. Supabase Auth sessions are refreshed by Next.js middleware; private pages require an authenticated profile.
 
 ## Verification checklist
